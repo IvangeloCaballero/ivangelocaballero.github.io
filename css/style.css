@@ -1817,5 +1817,17 @@ gallery-toolbar{
 
 .technical-grid .project-card {
   margin-left: 0;
+
+
+   .technical-collections .project-grid {
+  justify-content: start !important;
+  justify-items: start;
+}
+
+.technical-collections .project-card {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+   
   margin-right: 0;
 }
