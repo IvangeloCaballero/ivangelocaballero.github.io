@@ -1809,21 +1809,18 @@ gallery-toolbar{
   margin: 2rem 0 2.5rem;
 }
 
-
-/* Technical Collections — left aligned */
-.technical-collections .container {
-    text-align: left;
-}
+/* Technical Collections — left-aligned project card */
 
 .technical-collections .technical-grid {
-    display: block !important;
+    display: grid !important;
+    grid-template-columns: 420px;
+    justify-content: start !important;
     width: 100%;
+    gap: 0.9rem;
 }
 
 .technical-collections .technical-grid .project-card {
-    display: block;
     width: 100%;
     max-width: 420px;
     margin: 0 !important;
 }
-
