@@ -1808,3 +1808,14 @@ gallery-toolbar{
   background: var(--border-color, rgba(128, 128, 128, 0.25));
   margin: 2rem 0 2.5rem;
 }
+
+
+   /* Technical Collections card alignment */
+.technical-grid {
+  justify-content: start;
+}
+
+.technical-grid .project-card {
+  margin-left: 0;
+  margin-right: 0;
+}
