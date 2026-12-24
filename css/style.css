@@ -1802,3 +1802,9 @@ gallery-toolbar{
     transition:none !important;
 
 }
+.section-divider {
+  border: 0;
+  height: 1px;
+  background: var(--border-color, rgba(128, 128, 128, 0.25));
+  margin: 2rem 0 2.5rem;
+}
