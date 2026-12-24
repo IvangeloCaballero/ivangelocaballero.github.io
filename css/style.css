@@ -1828,22 +1828,5 @@ gallery-toolbar{
 }
 
 
-   .technical-collections {
-    outline: 3px solid red !important;
-}
-
-.technical-collections .container {
-    outline: 3px solid blue !important;
-}
-
-.technical-collections .technical-grid {
-    outline: 3px solid green !important;
-}
-
-.technical-collections .project-card {
-    outline: 3px solid orange !important;
-    margin-left: 0 !important;
-    margin-right: auto !important;
-    justify-self: start !important;
     float: left !important;
 }
