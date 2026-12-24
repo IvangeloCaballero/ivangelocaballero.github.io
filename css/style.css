@@ -1810,13 +1810,12 @@ gallery-toolbar{
 }
 
 
-/* Technical Collections card alignment */
-.technical-collections .project-grid {
-  justify-content: start !important;
-  justify-items: start;
+/* Technical Collections alignment */
+.project-grid.technical-grid {
+    justify-content: start !important;
+    justify-items: start !important;
 }
 
-.technical-collections .project-card {
-  margin-left: 0;
-  margin-right: 0;
+.project-grid.technical-grid .project-card {
+    margin: 0 !important;
 }
