@@ -1808,19 +1808,3 @@ gallery-toolbar{
   background: var(--border-color, rgba(128, 128, 128, 0.25));
   margin: 2rem 0 2.5rem;
 }
-
-/* Technical Collections — left-aligned project card */
-
-.technical-collections .technical-grid {
-    display: grid !important;
-    grid-template-columns: 420px;
-    justify-content: start !important;
-    width: 100%;
-    gap: 0.9rem;
-}
-
-.technical-collections .technical-grid .project-card {
-    width: 100%;
-    max-width: 420px;
-    margin: 0 !important;
-}
