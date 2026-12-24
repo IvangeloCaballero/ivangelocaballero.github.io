@@ -1810,14 +1810,18 @@ gallery-toolbar{
 }
 
 
-/* Technical Collections — force card to the left */
-.project-grid.technical-grid {
-    display: flex !important;
-    justify-content: flex-start !important;
-    align-items: flex-start;
+/* Technical Collections — left aligned */
+.technical-collections .container {
+    text-align: left;
 }
 
-.project-grid.technical-grid .project-card {
+.technical-collections .technical-grid {
+    display: block !important;
+    width: 100%;
+}
+
+.technical-collections .technical-grid .project-card {
+    display: block;
     width: 100%;
     max-width: 420px;
     margin: 0 !important;
