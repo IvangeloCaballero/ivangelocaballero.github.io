@@ -1,750 +1,862 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLIDWORKS CSWP Practice Problems & Solutions</title>
+<meta name="description" content="A collection of over 100 SOLIDWORKS practice models, independent solutions, and technical observations developed during CSWP preparation.">
+<link rel="stylesheet" href="../css/style.css">
 
-  <title>SOLIDWORKS CSWP Practice Problems & Solutions — Ivangelo Caballero</title>
+<style>
+/* =========================================
+   CSWP PAGE COMPONENTS
+========================================= */
 
-  <meta name="description" content="A collection of SOLIDWORKS CSWP practice models, independent solutions, and technical observations developed during certification preparation.">
+.project-hero {
+  margin: 1rem -1.5rem 1.75rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-alt);
+  padding: 1rem;
+}
 
-  <link rel="stylesheet" href="../css/style.css">
+.project-hero img {
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: contain;
+  display: block;
+}
 
-  <style>
-    /* CSWP PAGE STYLES */
+/* Certification panel */
 
-    .cswp-hero-image {
-      width: 100%;
-      margin-top: 2rem;
-      border-radius: 12px;
-      overflow: hidden;
-    }
+.cswp-achievement {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  padding: 1.5rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  align-items: center;
+}
 
-    .cswp-hero-image img {
-      display: block;
-      width: 100%;
-      height: auto;
-      object-fit: cover;
-    }
+.cswp-score {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0.5rem 0;
+}
 
-    .cswp-section {
-      padding: 3rem 0;
-    }
+.cswp-score-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
 
-    .cswp-section h2 {
-      margin-bottom: 1rem;
-    }
+.cswp-cert-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
 
-    .cswp-set {
-      margin-top: 2.5rem;
-    }
+.cswp-cert-images img {
+  width: 100%;
+  height: 145px;
+  object-fit: contain;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.4rem;
+  cursor: zoom-in;
+}
 
-    .cswp-set-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
+/* Download section */
 
-    .cswp-set-header h3 {
-      margin: 0;
-    }
+.cswp-download {
+  margin-top: 1.25rem;
+  padding: 1.75rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
 
-    .cswp-set-header span {
-      font-size: 0.9rem;
-      opacity: 0.7;
-    }
+.cswp-download p {
+  max-width: 620px;
+  margin: 0.5rem auto 1.25rem;
+}
 
-    .cswp-gallery {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.25rem;
-    }
+/* Practice gallery */
 
-    .cswp-gallery .gallery-item {
-      display: block;
-      overflow: hidden;
-      border-radius: 10px;
-      background: #f4f4f4;
-      cursor: pointer;
-    }
+.cswp-set {
+  margin-top: 2rem;
+}
 
-    .cswp-gallery .gallery-item img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      transition: transform 0.3s ease;
-    }
+.cswp-set- {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
 
-    .cswp-gallery .gallery-item:hover img {
-      transform: scale(1.04);
-    }
+.cswp-set- h3 {
+  margin: 0;
+}
 
-    .cswp-gallery .model-caption {
-      padding: 0.75rem;
-      font-size: 0.9rem;
-      text-align: center;
-    }
+.cswp-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
 
-    .cswp-divider {
-      border: 0;
-      height: 1px;
-      background: var(--border-color, rgba(128,128,128,0.25));
-      margin: 2.5rem 0;
-    }
+.cswp-gallery .gallery-item {
+  min-width: 0;
+  cursor: zoom-in;
+}
 
-    .cswp-achievement-images {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
-      margin-top: 1.5rem;
-    }
+.cswp-gallery .gallery-item img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: var(--bg-alt);
+  border-radius: 8px;
+  padding: 0.5rem;
+  display: block;
+}
 
-    .cswp-achievement-images img {
-      width: 100%;
-      height: auto;
-      border-radius: 10px;
-      cursor: pointer;
-    }
+.cswp-gallery .gallery-item p {
+  font-size: 0.82rem;
+  text-align: center;
+  color: var(--text-muted);
+  margin: 0.5rem 0 0;
+}
 
-    .cswp-resource-link {
-      display: inline-block;
-      margin-top: 0.75rem;
-    }
+.cswp-gallery .gallery-item.is-hidden {
+  display: none;
+}
 
-    @media (max-width: 900px) {
-      .cswp-gallery {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
+.cswp-load-more {
+  display: block;
+  margin: 1.5rem auto 0;
+  cursor: pointer;
+}
 
-    @media (max-width: 600px) {
-      .cswp-gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.75rem;
-      }
+.cswp-empty-note {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
 
-      .cswp-achievement-images {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+/* References */
+
+.cswp-references {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.cswp-references li {
+  margin-bottom: 0.55rem;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .cswp-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cswp-achievement {
+    grid-template-columns: 1fr;
+  }
+
+  .cswp-cert-images img {
+    height: 120px;
+  }
+}
+
+@media (max-width: 420px) {
+  .cswp-download {
+    padding: 1.25rem;
+  }
+
+  .cswp-gallery {
+    gap: 0.7rem;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">IC.</a>
-
-      <nav class="nav-menu">
-        <a href="../index.html">Home</a>
-        <a href="../projects.html">Projects</a>
-        <a href="../gallery.html">Gallery</a>
-        <a href="../about.html">About</a>
-        <a href="../contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-
-  <main>
-
-    <!-- PAGE INTRODUCTION -->
-    <section class="section">
-      <div class="container">
-
-        <a href="../projects.html" class="back-link">
-          ← Back to Projects
-        </a>
-
-        <div class="project-header">
-          <h1>SOLIDWORKS CSWP Practice Problems & Solutions</h1>
-
-          <p>
-            A collection of practice models, independent solutions,
-            and technical observations developed during my CSWP preparation.
-          </p>
-        </div>
-
-        <!-- HERO IMAGE -->
-        <div class="cswp-hero-image">
-          <img
-            src="../assets/images/CSWP Problems and Solutions/CSWP Problem & Solutions Hero.png"
-            alt="SOLIDWORKS CSWP Practice Models"
-            loading="eager"
-          >
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- ABOUT THE COLLECTION -->
-    <section class="section cswp-section">
-      <div class="container">
-
-        <h2>About the Collection</h2>
-
-        <p>
-          This collection documents my preparation for the Certified
-          SOLIDWORKS Professional (CSWP) examination. It includes practice
-          exercises covering individual part modeling, advanced features,
-          configurations, equations, and assembly operations.
-        </p>
-
-        <p>
-          Each model represents my own interpretation and solution to
-          the corresponding practice problem. The collection is intended
-          as a reference for other SOLIDWORKS users preparing for
-          certification.
-        </p>
-
-      </div>
-    </section>
-
-
-    <hr class="cswp-divider">
-
-
-    <!-- CERTIFICATION ACHIEVEMENT -->
-    <section class="section cswp-section">
-      <div class="container">
-
-        <h2>Certification Achievement</h2>
-
-        <p>
-          Successfully completed the SOLIDWORKS CSWP examination
-          with a perfect score.
-        </p>
-
-        <div class="achievement-stats">
-          <div>
-            <h3>318 / 318</h3>
-            <p>Perfect Score</p>
-          </div>
-
-          <div>
-            <h3>37 / 37</h3>
-            <p>Correct Answers</p>
-          </div>
-
-          <div>
-            <h3>100%</h3>
-            <p>Examination Score</p>
-          </div>
-        </div>
-
-        <p>
-          <strong>Examination Date:</strong> December 24, 2026
-        </p>
-
-        <div class="cswp-achievement-images">
-
-          <img
-            src="../assets/images/CSWP Problems and Solutions/CSWP Perfect Score.png"
-            alt="SOLIDWORKS CSWP perfect examination score"
-            loading="lazy"
-            onclick="openLightbox(this)"
-          >
-
-          <img
-            src="../assets/images/CSWP Problems and Solutions/CSWP Certificate.png"
-            alt="SOLIDWORKS CSWP certificate"
-            loading="lazy"
-            onclick="openLightbox(this)"
-          >
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <hr class="cswp-divider">
-
-
-    <!-- DOWNLOADABLE RESOURCES -->
-    <section class="section cswp-section">
-      <div class="container">
-
-        <h2>Practice Resources</h2>
-
-        <p>
-          Access the collection of my completed SOLIDWORKS practice
-          models and solutions through the link below.
-        </p>
-
-        <a
-          href="https://drive.google.com/REPLACE-WITH-YOUR-FOLDER-LINK"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="cswp-resource-link"
-        >
-          Access Practice Files →
-        </a>
-
-        <p class="small-text">
-          Shared files contain my own completed models and solutions.
-          Original examination questionnaires and learning materials
-          are not included.
-        </p>
-
-      </div>
-    </section>
-
-
-    <hr class="cswp-divider">
-
-
-    <!-- PRACTICE MODEL GALLERY -->
-    <section class="section cswp-section">
-      <div class="container">
-
-        <h2>Practice Model Gallery</h2>
-
-        <p>
-          Explore selected models from the eight levels of my CSWP
-          preparation. Each image represents an individual practice
-          exercise.
-        </p>
-
-
-        <!-- LEVEL 01: HOLE WIZARD -->
-        <div class="cswp-set">
-
-          <div class="cswp-set-header">
-            <h3>Level 01 — Hole Wizard</h3>
-            <span>3 Practice Problems</span>
-          </div>
-
-          <div class="cswp-gallery">
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 01/Problem 01.png"
-                   alt="Hole Wizard Practice Problem 01"
-                   loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 01</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 01/Problem 02.png"
-                   alt="Hole Wizard Practice Problem 02"
-                   loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 02</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 01/Problem 03.png"
-                   alt="Hole Wizard Practice Problem 03"
-                   loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 03</div>
-            </div>
-
-          </div>
-        </div>
-
-
-        <!-- LEVEL 02: DRAFT -->
-        <div class="cswp-set">
-
-          <div class="cswp-set-header">
-            <h3>Level 02 — Draft</h3>
-            <span>3 Practice Problems</span>
-          </div>
-
-          <div class="cswp-gallery">
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 02/Problem 01.png"
-                   alt="Draft Practice Problem 01" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 01</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 02/Problem 02.png"
-                   alt="Draft Practice Problem 02" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 02</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 02/Problem 03.png"
-                   alt="Draft Practice Problem 03" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 03</div>
-            </div>
-
-          </div>
-        </div>
-
-
-        <!-- LEVEL 03: SHELL -->
-        <div class="cswp-set">
-
-          <div class="cswp-set-header">
-            <h3>Level 03 — Shell</h3>
-            <span>4 Practice Problems</span>
-          </div>
-
-          <div class="cswp-gallery">
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 03/Problem 01.png"
-                   alt="Shell Practice Problem 01" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 01</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 03/Problem 02.png"
-                   alt="Shell Practice Problem 02" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 02</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 03/Problem 03.png"
-                   alt="Shell Practice Problem 03" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 03</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 03/Problem 04.png"
-                   alt="Shell Practice Problem 04" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 04</div>
-            </div>
-
-          </div>
-        </div>
-
-
-        <!-- LEVEL 04: RIB -->
-        <div class="cswp-set">
-
-          <div class="cswp-set-header">
-            <h3>Level 04 — Rib</h3>
-            <span>4 Practice Problems</span>
-          </div>
-
-          <div class="cswp-gallery">
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 04/Problem 01.png"
-                   alt="Rib Practice Problem 01" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 01</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 04/Problem 02.png"
-                   alt="Rib Practice Problem 02" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 02</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 04/Problem 03.png"
-                   alt="Rib Practice Problem 03" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 03</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 04/Problem 04.png"
-                   alt="Rib Practice Problem 04" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 04</div>
-            </div>
-
-          </div>
-        </div>
-
-
-        <!-- LEVEL 05: CONFIGURATIONS -->
-        <div class="cswp-set">
-
-          <div class="cswp-set-header">
-            <h3>Level 05 — Configurations</h3>
-            <span>3 Practice Problems</span>
-          </div>
-
-          <div class="cswp-gallery">
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 05/Problem 01.png"
-                   alt="Configurations Practice Problem 01" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 01</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 05/Problem 02.png"
-                   alt="Configurations Practice Problem 02" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 02</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 05/Problem 03.png"
-                   alt="Configurations Practice Problem 03" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 03</div>
-            </div>
-
-          </div>
-        </div>
-
-
-        <!-- LEVEL 06: EQUATIONS -->
-        <div class="cswp-set">
-
-          <div class="cswp-set-header">
-            <h3>Level 06 — Equations</h3>
-            <span>4 Practice Problems</span>
-          </div>
-
-          <div class="cswp-gallery">
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 06/Problem 01.png"
-                   alt="Equations Practice Problem 01" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 01</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 06/Problem 02.png"
-                   alt="Equations Practice Problem 02" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 02</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 06/Problem 03.png"
-                   alt="Equations Practice Problem 03" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 03</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 06/Problem 04.png"
-                   alt="Equations Practice Problem 04" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 04</div>
-            </div>
-
-          </div>
-        </div>
-
-
-        <!-- LEVEL 07: ASSEMBLY -->
-        <div class="cswp-set">
-
-          <div class="cswp-set-header">
-            <h3>Level 07 — Assembly</h3>
-            <span>5 Practice Problems</span>
-          </div>
-
-          <div class="cswp-gallery">
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 07/Problem 01.png"
-                   alt="Assembly Practice Problem 01" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 01</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 07/Problem 02.png"
-                   alt="Assembly Practice Problem 02" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 02</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 07/Problem 03.png"
-                   alt="Assembly Practice Problem 03" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 03</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 07/Problem 04.png"
-                   alt="Assembly Practice Problem 04" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 04</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 07/Problem 05.png"
-                   alt="Assembly Practice Problem 05" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 05</div>
-            </div>
-
-          </div>
-        </div>
-
-
-        <!-- LEVEL 08: CSWP EXAM-LEVEL PRACTICE -->
-        <div class="cswp-set">
-
-          <div class="cswp-set-header">
-            <h3>Level 08 — CSWP Exam-Level Practice</h3>
-            <span>8 Practice Problems</span>
-          </div>
-
-          <div class="cswp-gallery">
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 01.png"
-                   alt="CSWP Exam-Level Practice Problem 01" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 01</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 02.png"
-                   alt="CSWP Exam-Level Practice Problem 02" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 02</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 03.png"
-                   alt="CSWP Exam-Level Practice Problem 03" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 03</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 04.png"
-                   alt="CSWP Exam-Level Practice Problem 04" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 04</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 05.png"
-                   alt="CSWP Exam-Level Practice Problem 05" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 05</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 06.png"
-                   alt="CSWP Exam-Level Practice Problem 06" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 06</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 07.png"
-                   alt="CSWP Exam-Level Practice Problem 07" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 07</div>
-            </div>
-
-            <div class="gallery-item">
-              <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 08.png"
-                   alt="CSWP Exam-Level Practice Problem 08" loading="lazy"
-                   onclick="openLightbox(this)">
-              <div class="model-caption">Problem 08</div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-
-    <hr class="cswp-divider">
-
-
-    <!-- REFERENCES -->
-    <section class="section cswp-section">
-      <div class="container">
-
-        <h2>References & Notes</h2>
-
-        <p>
-          This collection was developed independently as part of my
-          SOLIDWORKS CSWP certification preparation.
-        </p>
-
-        <p>
-          For additional information about SOLIDWORKS certification
-          practice problems, refer to the official resource:
-        </p>
-
-        <a
-          href="https://www.solidworks.com/solution/education/practice-problems"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          SOLIDWORKS Practice Problems →
-        </a>
-
-      </div>
-    </section>
-
-  </main>
-
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 Ivangelo Caballero. All rights reserved.</p>
-
-      <nav>
-        <a href="../index.html">Home</a>
-        <a href="../projects.html">Projects</a>
-        <a href="../about.html">About</a>
-        <a href="../contact.html">Contact</a>
-      </nav>
-    </div>
-  </footer>
-
-
-  <!-- LIGHTBOX -->
-  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <span class="lightbox-close">&times;</span>
-    <img id="lightbox-image" src="" alt="Expanded practice model">
+<div id="progress"></div>
+
+<!-- NAVIGATION -->
+<header class="site-header">
+  <div class="container header-inner">
+
+    <a class="logo" href="../index.html">Ivangelo Caballero</a>
+
+    <button type="button" class="nav-toggle" id="nav-toggle">
+      Menu
+    </button>
+
+    <nav class="nav-menu" id="site-nav">
+      <ul class="nav-list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../projects.html">Projects</a></li>
+        <li><a href="../gallery.html">Gallery</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <div class="container">
+
+    <h1>SOLIDWORKS CSWP Practice Problems &amp; Solutions</h1>
+
+    <p class="lede">
+      Collection of practice models & independent solutions developed during CSWP preparation.
+    </p>
+
+  </div>
+</header>
+   
+<!-- CSWP Collection Hero -->
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <figure class="project-hero">
+      <img
+        src="../assets/images/CSWP Problems and Solutions/CSWP Problem & Solutions Hero.png"
+        class="zoomable-image"
+        alt="SOLIDWORKS CSWP practice models collection"
+        loading="eager"
+        decoding="async"
+      >
+    </figure>
   </div>
 
+<section class="section" style="padding-top:0;">
 
-  <script>
-    function openLightbox(image) {
-      const lightbox = document.getElementById("lightbox");
-      const lightboxImage = document.getElementById("lightbox-image");
+<div class="container">
 
-      lightboxImage.src = image.src;
-      lightboxImage.alt = image.alt;
-      lightbox.style.display = "flex";
-    }
 
-    function closeLightbox() {
-      document.getElementById("lightbox").style.display = "none";
-    }
+<!-- =====================================
+     01. INTRODUCTION
+===================================== -->
 
-    document.addEventListener("keydown", function(event) {
-      if (event.key === "Escape") {
-        closeLightbox();
-      }
+<article class="prose-section">
+
+  <h2>About the Collection</h2>
+
+  <p>
+    This collection was developed during my preparation for the
+    Certified SOLIDWORKS Professional (CSWP) examination.
+    It brings together over 100 practice models, independently
+    developed solutions, and technical observations based on
+    publicly available SOLIDWORKS practice exercises.
+  </p>
+
+  <p>
+    The objective is to share reference solutions with other
+    SOLIDWORKS users, support individuals working through
+    practice problems, and document modeling approaches,
+    design decisions, and inconsistencies encountered
+    throughout the exercises.
+  </p>
+
+  <p>
+    Beyond certification preparation, this compilation serves
+    as a record of continuous technical development and
+    practical application of parametric modeling principles.
+  </p>
+
+</article>
+
+
+<!-- =====================================
+     02. CERTIFICATION ACHIEVEMENT
+===================================== -->
+
+<article class="prose-section">
+
+  <h2>Certification Achievement</h2>
+
+  <p>
+    Successfully completed the Certified SOLIDWORKS Professional
+    examination with a perfect score.
+  </p>
+
+  <div class="cswp-achievement">
+
+    <div>
+
+      <p style="margin:0; font-weight:600;">
+        Certified SOLIDWORKS Professional
+      </p>
+
+      <div class="cswp-score">318 / 318</div>
+
+      <p class="cswp-score-label">
+        Perfect Score · 100%
+      </p>
+
+      <p style="margin-top:0.75rem;">
+        <strong>Correct Answers:</strong> 37 / 37
+      </p>
+
+      <p style="margin:0; font-size:0.85rem; color:var(--text-muted);">
+        Examination Date: December 24, 2026
+      </p>
+
+    </div>
+
+    <div class="cswp-cert-images">
+
+      <!-- Replace with your actual score screenshot -->
+      <img
+        src="../assets/images/CSWP Problems and Solutions/CSWP Perfect Score.png"
+        class="zoomable-image"
+        loading="lazy"
+        alt="CSWP Examination Score Result">
+
+      <!-- Replace with your actual certificate image -->
+      <img
+        src="../assets/images/CSWP Problems and Solutions/CSWP Certificate.png"
+        class="zoomable-image"
+        loading="lazy"
+        alt="Certified SOLIDWORKS Professional Certificate">
+
+    </div>
+
+  </div>
+
+  <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.75rem;">
+    Examination result and certification documentation.
+    Select an image to enlarge.
+  </p>
+
+</article>
+
+
+<!-- =====================================
+     03. DOWNLOADABLE RESOURCES
+===================================== -->
+
+<article class="prose-section">
+
+  <h2>Practice Files &amp; Solutions</h2>
+
+  <div class="cswp-download">
+
+    <h3>Access the Complete Practice Collection</h3>
+
+    <p>
+      Access the completed SOLIDWORKS models and reference
+      solutions through the shared resource folder.
+      Files are organized according to their original
+      practice problem sets.
+    </p>
+
+    <!-- Replace href with your actual Google Drive folder URL -->
+    <a
+      href="https://drive.google.com/drive/folders/1l79sRybtM1rKlA_RcgUtxDHeAKBawWTM?usp=sharing"
+      class="btn btn-primary"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      Access SOLIDWORKS Practice Files →
+
+    </a>
+
+  </div>
+
+</article>
+
+
+<!-- PRACTICE MODEL GALLERY -->
+<article class="prose section">
+  <div class="container">
+
+    <h2>Practice Model Gallery</h2>
+
+    <p>
+      A collection of practice models, independent solutions, and technical observations developed during my CSWP preparation.
+    </p>
+
+    <!-- LEVEL 01 -->
+    <div class="cswp-set">
+      <div class="cswp-set-header">
+        <h3>Level 01 — Hole Wizard</h3>
+        <span>3 Practice Problems</span>
+      </div>
+
+      <div class="cswp-gallery">
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 01/Problem 01.png" alt="Hole Wizard Problem 01" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 01/Problem 02.png" alt="Hole Wizard Problem 02" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 01/Problem 03.png" alt="Hole Wizard Problem 03" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL 02 -->
+    <div class="cswp-set">
+      <div class="cswp-set-header">
+        <h3>Level 02 — Draft</h3>
+        <span>3 Practice Problems</span>
+      </div>
+
+      <div class="cswp-gallery">
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 02/Problem 01.png" alt="Draft Problem 01" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 02/Problem 02.png" alt="Draft Problem 02" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 02/Problem 03.png" alt="Draft Problem 03" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL 03 -->
+    <div class="cswp-set">
+      <div class="cswp-set-header">
+        <h3>Level 03 — Shell</h3>
+        <span>4 Practice Problems</span>
+      </div>
+
+      <div class="cswp-gallery">
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 03/Problem 01.png" alt="Shell Problem 01" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 03/Problem 02.png" alt="Shell Problem 02" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 03/Problem 03.png" alt="Shell Problem 03" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 03/Problem 04.png" alt="Shell Problem 04" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL 04 -->
+    <div class="cswp-set">
+      <div class="cswp-set-header">
+        <h3>Level 04 — Rib</h3>
+        <span>4 Practice Problems</span>
+      </div>
+
+      <div class="cswp-gallery">
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 04/Problem 01.png" alt="Rib Problem 01" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 04/Problem 02.png" alt="Rib Problem 02" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 04/Problem 03.png" alt="Rib Problem 03" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 04/Problem 04.png" alt="Rib Problem 04" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL 05 -->
+    <div class="cswp-set">
+      <div class="cswp-set-header">
+        <h3>Level 05 — Configurations</h3>
+        <span>3 Practice Problems</span>
+      </div>
+
+      <div class="cswp-gallery">
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 05/Problem 01.png" alt="Configurations Problem 01" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 05/Problem 02.png" alt="Configurations Problem 02" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 05/Problem 03.png" alt="Configurations Problem 03" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL 06 -->
+    <div class="cswp-set">
+      <div class="cswp-set-header">
+        <h3>Level 06 — Equations</h3>
+        <span>4 Practice Problems</span>
+      </div>
+
+      <div class="cswp-gallery">
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 06/Problem 01.png" alt="Equations Problem 01" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 06/Problem 02.png" alt="Equations Problem 02" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 06/Problem 03.png" alt="Equations Problem 03" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 06/Problem 04.png" alt="Equations Problem 04" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL 07 -->
+    <div class="cswp-set">
+      <div class="cswp-set-header">
+        <h3>Level 07 — Assembly</h3>
+        <span>5 Practice Problems</span>
+      </div>
+
+      <div class="cswp-gallery">
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 07/Problem 01.png" alt="Assembly Problem 01" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 07/Problem 02.png" alt="Assembly Problem 02" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 07/Problem 03.png" alt="Assembly Problem 03" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 07/Problem 04.png" alt="Assembly Problem 04" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 07/Problem 05.png" alt="Assembly Problem 05" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL 08 -->
+    <div class="cswp-set">
+      <div class="cswp-set-header">
+        <h3>Level 08 — CSWP Exam-Level Practice</h3>
+        <span>8 Practice Problems</span>
+      </div>
+
+      <div class="cswp-gallery">
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 01.png" alt="Exam-Level Problem 01" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 02.png" alt="Exam-Level Problem 02" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 03.png" alt="Exam-Level Problem 03" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 04.png" alt="Exam-Level Problem 04" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 05.png" alt="Exam-Level Problem 05" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 06.png" alt="Exam-Level Problem 06" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 07.png" alt="Exam-Level Problem 07" loading="lazy">
+        </div>
+        <div class="gallery-item">
+          <img src="../assets/images/CSWP Problems and Solutions/Level 08/Problem 08.png" alt="Exam-Level Problem 08" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<!-- =====================================
+     05. REFERENCES AND NOTES
+===================================== -->
+
+<article class="prose-section">
+
+  <h2>References &amp; Notes</h2>
+
+  <p>
+    The models presented in this collection are independently
+    developed solutions based on publicly available
+    SOLIDWORKS practice materials.
+  </p>
+
+  <ul class="cswp-references">
+
+    <li>
+      All models represent independently developed
+      interpretations and solutions to the corresponding exercises.
+    </li>
+
+    <li>
+      Some practice problems may contain ambiguous dimensions,
+      incomplete specifications, or inconsistencies in their
+      original references.
+    </li>
+
+    <li>
+      The solutions are provided for educational and
+      reference purposes only and should not be considered
+      official SOLIDWORKS answer keys.
+    </li>
+
+    <li>
+      Original problem statements and reference materials
+      remain the property of their respective owners.
+      Credit is attributed to the original sources.
+    </li>
+
+  </ul>
+
+  <p>
+    <strong>Original Practice Materials:</strong>
+  </p>
+
+  <!-- Replace with the verified original database URL -->
+  <p>
+    <a
+      href="https://www.solidworks.com/solution/education/practice-problems"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      SOLIDWORKS Practice Problems Database →
+
+    </a>
+  </p>
+
+</article>
+
+
+<!-- RETURN NAVIGATION -->
+
+<p style="margin-top:1.5rem; text-align:center;">
+
+  <a href="../projects.html" class="btn btn-primary">
+    See all projects →
+  </a>
+
+</p>
+
+
+</div>
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+  <div class="container">
+
+    <p class="footer-copy">
+      © <span id="y"></span> Ivangelo Caballero. All rights reserved.
+    </p>
+
+    <p class="footer-credit">
+      Designed &amp; Developed by Ivangelo Caballero
+      <span class="divider">•</span>
+      Built with HTML, CSS &amp; JavaScript
+    </p>
+
+    <nav class="footer-links">
+
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+
+    </nav>
+
+  </div>
+
+</footer>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+// Footer year
+document.getElementById("y").textContent =
+  new Date().getFullYear();
+
+
+// =====================================
+// IMAGE LIGHTBOX
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const images = document.querySelectorAll(".zoomable-image");
+
+  const overlay = document.createElement("div");
+  overlay.className = "image-overlay";
+
+  const img = document.createElement("img");
+
+  overlay.appendChild(img);
+  document.body.appendChild(overlay);
+
+  function closeOverlay() {
+    overlay.classList.remove("is-open");
+    img.src = "";
+  }
+
+  images.forEach(image => {
+
+    image.addEventListener("click", function () {
+
+      img.src = this.src;
+      img.alt = this.alt;
+
+      overlay.classList.add("is-open");
+
     });
-  </script>
+
+  });
+
+  overlay.addEventListener("click", closeOverlay);
+
+  document.addEventListener("keydown", function (e) {
+
+    if (e.key === "Escape") {
+      closeOverlay();
+    }
+
+  });
+
+});
+
+
+// =====================================
+// SCROLL PROGRESS
+// =====================================
+
+window.addEventListener("scroll", () => {
+
+  const bar = document.getElementById("progress");
+
+  if (!bar) return;
+
+  const scrollTop = window.scrollY;
+
+  const height =
+    document.body.scrollHeight - window.innerHeight;
+
+  bar.style.width =
+    (height > 0 ? scrollTop / height * 100 : 0) + "%";
+
+});
+
+
+// =====================================
+// REVEAL ON SCROLL
+// =====================================
+
+function revealOnScroll() {
+
+  const elements = document.querySelectorAll(
+    ".project-card, .prose-section, .section, .gallery-item"
+  );
+
+  const trigger = window.innerHeight * 0.85;
+
+  elements.forEach(el => {
+
+    el.classList.add("reveal");
+
+    const top = el.getBoundingClientRect().top;
+
+    if (top < trigger) {
+      el.classList.add("visible");
+    }
+
+  });
+
+}
+
+window.addEventListener("scroll", revealOnScroll);
+window.addEventListener("load", revealOnScroll);
+
+
+// =====================================
+// GALLERY LOAD MORE
+// =====================================
+
+document.querySelectorAll(".cswp-set").forEach(set => {
+
+  const gallery = set.querySelector(".cswp-gallery");
+  const button = set.querySelector(".cswp-load-more");
+
+  if (!gallery || !button) return;
+
+  const items = Array.from(
+    gallery.querySelectorAll(".gallery-item")
+  );
+
+  const initialCount = 8;
+  const loadCount = 8;
+
+  if (items.length <= initialCount) return;
+
+  let visibleCount = initialCount;
+
+  function updateGallery() {
+
+    items.forEach((item, index) => {
+
+      const hidden = index >= visibleCount;
+
+      item.classList.toggle("is-hidden", hidden);
+
+    });
+
+    button.hidden = visibleCount >= items.length;
+
+  }
+
+  button.addEventListener("click", function () {
+
+    visibleCount = Math.min(
+      visibleCount + loadCount,
+      items.length
+    );
+
+    updateGallery();
+
+    revealOnScroll();
+
+  });
+
+  updateGallery();
+
+});
+
+</script>
 
 </body>
 </html>
